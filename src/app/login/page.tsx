@@ -1,19 +1,19 @@
 "use client";
 
 import { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { files } from "@/assets/files";
+import { Loader2 } from "lucide-react";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") || "/";
+  const redirect = searchParams.get("redirect") || "/dashboard";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,88 +26,115 @@ function LoginForm() {
     setLoading(true);
 
     try {
-      const result = await signIn.email({
-        email,
-        password,
-      });
-
-      // Check if login was successful
+      const result = await signIn.email({ email, password });
       if (result.error) {
-        setError(result.error.message || "Error signing in. Please check your credentials.");
+        console.error("Login error:", result.error);
+        setError(result.error.message || "We couldn't sign you in. Please check your credentials.");
         setLoading(false);
         return;
       }
-
-      // If we get here, login was successful
-      // Wait a bit for cookie to be set, then do a full page reload
       setTimeout(() => {
         window.location.href = redirect;
-      }, 500);
+      }, 400);
     } catch (err: any) {
       console.error("Login error:", err);
-      setError(err.message || "Error signing in. Please check your credentials.");
+      setError(err.message || "We couldn't sign you in. Please check your credentials.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-background to-muted/20">
-      <Card className="w-full max-w-md shadow-xl border-2">
-        <CardHeader className="space-y-2 text-center pb-6">
-          <CardTitle className="text-3xl font-bold tracking-tight">Welcome Back</CardTitle>
-          <CardDescription className="text-base">
-            Enter your email and password to access your account
-          </CardDescription>
-        </CardHeader>
-        <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-5">
+    <div className="min-h-screen grid lg:grid-cols-2 bg-background">
+      <div className="hidden lg:flex relative bg-brand-gradient text-white p-12 flex-col justify-between">
+        <Link href="/" className="flex items-center gap-3">
+          <img src={files.app_icon.url} alt="" className="w-10 h-10 rounded-lg object-cover" />
+          <div>
+            <div className="font-display text-xl font-semibold">Businistry Group</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">Church Revenue Plans</div>
+          </div>
+        </Link>
+        <div>
+          <p className="text-xs uppercase tracking-[0.22em] text-brand-accent">Welcome back</p>
+          <h1 className="font-display text-4xl font-semibold mt-3 leading-tight">
+            Pick up where your<br />ministry's revenue<br />plan left off.
+          </h1>
+          <p className="text-white/70 mt-4 max-w-md">
+            Sign in to review your asset audit, regenerate ideas, and export your plan
+            for the board.
+          </p>
+        </div>
+        <div className="text-xs text-white/50">
+          © {new Date().getFullYear()} Businistry Group
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-md">
+          <Link href="/" className="lg:hidden flex items-center gap-2 mb-8">
+            <img src={files.app_icon.url} alt="" className="w-9 h-9 rounded-lg" />
+            <span className="font-display font-semibold text-brand-primary">Businistry Group</span>
+          </Link>
+
+          <h2 className="font-display text-3xl font-semibold text-brand-primary">Sign in</h2>
+          <p className="text-slate-600 mt-2">Welcome back. Let's get to work.</p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             {error && (
-              <Alert variant="destructive" className="animate-in fade-in slide-in-from-top-2">
+              <Alert variant="destructive">
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-semibold">Email Address</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="pastor@gracecommunity.org"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-11 transition-all focus:ring-2"
+                autoComplete="email"
+                className="h-11"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-semibold">Password</Label>
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="h-11 transition-all focus:ring-2"
+                autoComplete="current-password"
+                className="h-11"
               />
             </div>
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4 pt-4">
+
             <Button
               type="submit"
-              className="w-full h-11 text-base font-semibold transition-all hover:scale-[1.02]"
               disabled={loading}
+              className="w-full h-11 bg-brand-primary text-white hover:bg-[#0f1822] font-semibold"
             >
-              {loading ? "Signing in..." : "Sign In"}
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                "Sign in"
+              )}
             </Button>
-            <div className="text-sm text-center text-muted-foreground">
-              Don&apos;t have an account?{" "}
-              <Link href="/register" className="font-semibold text-primary hover:underline transition-colors">
-                Sign up here
+
+            <p className="text-sm text-center text-slate-600">
+              Don't have an account?{" "}
+              <Link href="/register" className="font-semibold text-brand-accent hover:underline">
+                Create one
               </Link>
-            </div>
-          </CardFooter>
-        </form>
-      </Card>
+            </p>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
@@ -115,13 +142,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-background to-muted/20">
-        <Card className="w-full max-w-md shadow-xl border-2">
-          <CardHeader className="space-y-2 text-center pb-6">
-            <CardTitle className="text-3xl font-bold tracking-tight">Welcome Back</CardTitle>
-            <CardDescription className="text-base">Loading...</CardDescription>
-          </CardHeader>
-        </Card>
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-brand-accent" />
       </div>
     }>
       <LoginForm />

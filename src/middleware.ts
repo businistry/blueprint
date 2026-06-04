@@ -37,6 +37,9 @@ const publicRoutes = [
   "/stripe/cancel",
 ];
 
+// Routes that require authentication — kept for reference (anything not public is protected):
+// /dashboard, /questionnaire, /plan/[id], /pricing, /admin, /profile
+
 // Add CORS headers if the origin is allowed
 function addCorsHeaders(response: NextResponse, request: NextRequest) {
   const origin = request.headers.get("origin");

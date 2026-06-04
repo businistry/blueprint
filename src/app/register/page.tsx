@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { signUp } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { files } from "@/assets/files";
+import { Loader2, Check } from "lucide-react";
+
+const benefits = [
+  "Free first revenue plan, no card required",
+  "Board-ready PDF in one click",
+  "Mission-aligned recommendations only",
+];
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [formData, setFormData] = useState({
     email: "",
     name: "",
@@ -24,20 +29,17 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    setLoading(true);
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
-      setLoading(false);
+      setError("Passwords do not match.");
       return;
     }
-
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters long");
-      setLoading(false);
+      setError("Password must be at least 6 characters.");
       return;
     }
 
+    setLoading(true);
     try {
       const result = await signUp.email({
         email: formData.email,
@@ -46,63 +48,93 @@ export default function RegisterPage() {
       });
 
       if (result.error) {
-        console.error(result.error);
-        setError(result.error.message || "Error registering. The email might already be in use.");
+        console.error("Register error:", result.error);
+        setError(result.error.message || "Could not register. The email might already be in use.");
         setLoading(false);
         return;
       }
-
-      // Use window.location for a full page reload to ensure session cookie is picked up
-      window.location.href = "/";
+      window.location.href = "/dashboard";
     } catch (err: any) {
-      console.error("Registration error:", err);
-      setError(err.message || "Error registering. The email might already be in use.");
+      console.error("Register error:", err);
+      setError(err.message || "Could not register. The email might already be in use.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-background to-muted/20">
-      <Card className="w-full max-w-md shadow-xl border-2">
-        <CardHeader className="space-y-2 text-center pb-6">
-          <CardTitle className="text-3xl font-bold tracking-tight">Create Account</CardTitle>
-          <CardDescription className="text-base">
-            Enter your information to get started
-          </CardDescription>
-        </CardHeader>
-        <form onSubmit={handleRegister}>
-          <CardContent className="space-y-5">
+    <div className="min-h-screen grid lg:grid-cols-2 bg-background">
+      <div className="hidden lg:flex relative bg-brand-gradient text-white p-12 flex-col justify-between">
+        <Link href="/" className="flex items-center gap-3">
+          <img src={files.app_icon.url} alt="" className="w-10 h-10 rounded-lg object-cover" />
+          <div>
+            <div className="font-display text-xl font-semibold">Businistry Group</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">Church Revenue Plans</div>
+          </div>
+        </Link>
+        <div>
+          <p className="text-xs uppercase tracking-[0.22em] text-brand-accent">Create your account</p>
+          <h1 className="font-display text-4xl font-semibold mt-3 leading-tight">
+            Build your church's first<br />real revenue stream<br />in under 10 minutes.
+          </h1>
+          <ul className="mt-6 space-y-3">
+            {benefits.map((b) => (
+              <li key={b} className="flex items-center gap-3 text-white/85">
+                <span className="w-5 h-5 rounded-full bg-brand-accent/20 text-brand-accent flex items-center justify-center">
+                  <Check className="w-3 h-3" />
+                </span>
+                <span className="text-sm">{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="text-xs text-white/50">
+          © {new Date().getFullYear()} Businistry Group
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-md">
+          <Link href="/" className="lg:hidden flex items-center gap-2 mb-8">
+            <img src={files.app_icon.url} alt="" className="w-9 h-9 rounded-lg" />
+            <span className="font-display font-semibold text-brand-primary">Businistry Group</span>
+          </Link>
+
+          <h2 className="font-display text-3xl font-semibold text-brand-primary">Create account</h2>
+          <p className="text-slate-600 mt-2">Free to start. Upgrade only when you're ready.</p>
+
+          <form onSubmit={handleRegister} className="mt-8 space-y-5">
             {error && (
-              <Alert variant="destructive" className="animate-in fade-in slide-in-from-top-2">
+              <Alert variant="destructive">
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-semibold">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                required
-                className="h-11 transition-all focus:ring-2"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="name" className="text-sm font-semibold">Full Name</Label>
+              <Label htmlFor="name">Your name</Label>
               <Input
                 id="name"
                 type="text"
-                placeholder="Your name"
+                placeholder="Pastor Sarah Miller"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
-                className="h-11 transition-all focus:ring-2"
+                className="h-11"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-semibold">Password</Label>
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@yourchurch.org"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                autoComplete="email"
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -111,40 +143,54 @@ export default function RegisterPage() {
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
                 minLength={6}
-                className="h-11 transition-all focus:ring-2"
+                autoComplete="new-password"
+                className="h-11"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword" className="text-sm font-semibold">Confirm Password</Label>
+              <Label htmlFor="confirmPassword">Confirm password</Label>
               <Input
                 id="confirmPassword"
                 type="password"
-                placeholder="Re-enter your password"
+                placeholder="Repeat your password"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 required
                 minLength={6}
-                className="h-11 transition-all focus:ring-2"
+                autoComplete="new-password"
+                className="h-11"
               />
             </div>
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4 pt-4">
+
             <Button
               type="submit"
-              className="w-full h-11 text-base font-semibold transition-all hover:scale-[1.02]"
               disabled={loading}
+              className="w-full h-11 bg-brand-primary text-white hover:bg-[#0f1822] font-semibold"
             >
-              {loading ? "Creating account..." : "Sign Up"}
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Creating your account...
+                </>
+              ) : (
+                "Create account"
+              )}
             </Button>
-            <div className="text-sm text-center text-muted-foreground">
+
+            <p className="text-sm text-center text-slate-600">
               Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-primary hover:underline transition-colors">
-                Sign in here
+              <Link href="/login" className="font-semibold text-brand-accent hover:underline">
+                Sign in
               </Link>
-            </div>
-          </CardFooter>
-        </form>
-      </Card>
+            </p>
+            <p className="text-[11px] text-center text-slate-500 leading-relaxed">
+              By creating an account you agree to our{" "}
+              <Link href="/terms-of-service" className="underline">Terms</Link> and{" "}
+              <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.
+            </p>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
