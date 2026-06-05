@@ -21,11 +21,11 @@ function renderHtml(plan: any, church: any, ideas: any[]): string {
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1a2332; margin: 40px; line-height: 1.55; }
   h1 { font-size: 28px; color: #1a2332; margin: 0 0 6px; }
-  h2 { font-size: 18px; color: #2c3e50; margin: 26px 0 10px; border-bottom: 2px solid #00bcd4; padding-bottom: 4px; }
+  h2 { font-size: 18px; color: #1a2332; margin: 26px 0 10px; border-bottom: 2px solid #d0b53c; padding-bottom: 4px; }
   h3 { font-size: 16px; color: #1a2332; margin: 18px 0 6px; }
   .meta { color: #475569; font-size: 12px; margin-bottom: 22px; }
-  .badge { display: inline-block; padding: 3px 8px; background: #00bcd4; color: #0b3340; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 6px; }
-  .summary { background: #f8fafc; border-left: 4px solid #00bcd4; padding: 14px 18px; border-radius: 8px; color: #1a2332; font-size: 13.5px; }
+  .badge { display: inline-block; padding: 3px 8px; background: #f1b92e; color: #1a2332; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 6px; font-weight: 600; }
+  .summary { background: #f8fafc; border-left: 4px solid #d0b53c; padding: 14px 18px; border-radius: 8px; color: #1a2332; font-size: 13.5px; }
   .idea { page-break-inside: avoid; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin: 14px 0; background: #fff; }
   .row { display: flex; gap: 16px; margin: 8px 0 14px; flex-wrap: wrap; }
   .stat { background: #f8fafc; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #475569; }

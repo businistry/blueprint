@@ -211,13 +211,13 @@ export default function DashboardPage() {
               <Button
                 onClick={handleGenerate}
                 disabled={generating}
-                className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold"
+                className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold"
               >
                 {generating ? "Generating…" : "Generate plan"} <Sparkles className="w-4 h-4 ml-2" />
               </Button>
             ) : (
               <Link href="/questionnaire">
-                <Button className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold">
+                <Button className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold">
                   Get started <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
@@ -327,7 +327,7 @@ export default function DashboardPage() {
             </div>
           </div>
           <Link href="/pricing">
-            <Button className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold">
+            <Button className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold">
               See pricing <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>

@@ -9,16 +9,13 @@ export function SiteFooter() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <img
-                src={files.app_icon.url}
+                src={files.logo.url}
                 alt="Businistry Group"
-                className="w-10 h-10 rounded-lg object-cover"
+                className="h-11 w-auto object-contain brightness-0 invert"
               />
-              <div>
-                <div className="font-display text-xl font-semibold text-white">
-                  Businistry Group
-                </div>
-                <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">
-                  Nonprofit Technology
+              <div className="border-l border-white/15 pl-3">
+                <div className="text-[10px] uppercase tracking-[0.22em] text-white/60 leading-snug">
+                  Nonprofit<br />Technology
                 </div>
               </div>
             </div>

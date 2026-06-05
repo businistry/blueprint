@@ -157,7 +157,7 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-30 pointer-events-none"
              style={{
                backgroundImage:
-                 "radial-gradient(800px 400px at 80% -10%, rgba(0,188,212,0.35), transparent), radial-gradient(600px 300px at 10% 110%, rgba(0,188,212,0.18), transparent)",
+                 "radial-gradient(800px 400px at 80% -10%, rgba(241,185,46,0.28), transparent), radial-gradient(600px 300px at 10% 110%, rgba(208,181,60,0.18), transparent)",
              }}
         />
         <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-28 lg:pt-28 lg:pb-36">
@@ -183,7 +183,7 @@ export default function HomePage() {
                 <Link href="/register">
                   <Button
                     size="lg"
-                    className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold h-12 px-7 text-base"
+                    className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold h-12 px-7 text-base"
                   >
                     Start your free plan
                     <ArrowRight className="ml-2 w-4 h-4" />
@@ -229,7 +229,7 @@ export default function HomePage() {
                   </div>
                   <div className="space-y-3 mt-4">
                     {[
-                      { name: "Coworking lounge (M–F)", monthly: "$4,200", color: "bg-cyan-500" },
+                      { name: "Coworking lounge (M–F)", monthly: "$4,200", color: "bg-[#f1b92e]" },
                       { name: "After-school enrichment", monthly: "$6,800", color: "bg-emerald-500" },
                       { name: "Commercial kitchen rental", monthly: "$2,400", color: "bg-amber-500" },
                       { name: "Community event venue", monthly: "$3,100", color: "bg-violet-500" },
@@ -357,7 +357,7 @@ export default function HomePage() {
                 }`}
               >
                 {p.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-accent text-[#0b3340] text-[10px] uppercase tracking-widest font-semibold">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-secondary text-brand-primary text-[10px] uppercase tracking-widest font-semibold">
                     Most popular
                   </div>
                 )}
@@ -387,7 +387,7 @@ export default function HomePage() {
                   <Button
                     className={`w-full ${
                       p.highlight
-                        ? "bg-brand-accent text-[#0b3340] hover:bg-cyan-300"
+                        ? "bg-brand-secondary text-brand-primary hover:bg-[#f5c93f]"
                         : "bg-brand-primary text-white hover:bg-[#0f1822]"
                     }`}
                   >
@@ -417,7 +417,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/register">
-              <Button size="lg" className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold h-12 px-8">
+              <Button size="lg" className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold h-12 px-8">
                 Create my plan
               </Button>
             </Link>

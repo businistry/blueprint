@@ -347,7 +347,7 @@ export default function QuestionnairePage() {
                 <Button
                   onClick={() => handleSubmit(true)}
                   disabled={saving}
-                  className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold"
+                  className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold"
                 >
                   {saving ? "Working…" : (
                     <>

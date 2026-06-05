@@ -330,7 +330,7 @@ export default function PlanDetailPage() {
                   </div>
                 </div>
                 <Link href="/pricing">
-                  <Button className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold">
+                  <Button className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold">
                     Get the Launch Kit <ShoppingBag className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>

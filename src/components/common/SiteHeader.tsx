@@ -40,17 +40,12 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src={files.app_icon.url}
+              src={files.logo.url}
               alt="Businistry Group"
-              className="w-9 h-9 rounded-lg object-cover ring-1 ring-black/5"
+              className="h-9 md:h-10 w-auto object-contain"
             />
-            <div className="leading-tight">
-              <div className={`font-display text-lg font-semibold tracking-tight ${textColor}`}>
-                Businistry Group
-              </div>
-              <div className={`text-[10px] uppercase tracking-[0.18em] ${subTextColor}`}>
-                Church Revenue Plans
-              </div>
+            <div className={`hidden sm:block text-[10px] uppercase tracking-[0.22em] leading-snug border-l ${borderColor} pl-3 ${subTextColor}`}>
+              Church Revenue<br />Plans
             </div>
           </Link>
 
@@ -80,7 +75,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
                     Dashboard
                   </Button>
                 </Link>
-                <Button onClick={handleSignOut} className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300">
+                <Button onClick={handleSignOut} className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f]">
                   <LogOut className="w-4 h-4 mr-2" />
                   Sign out
                 </Button>
@@ -96,7 +91,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
                   </Button>
                 </Link>
                 <Link href="/register">
-                  <Button className="bg-brand-accent text-[#0b3340] hover:bg-cyan-300 font-semibold">
+                  <Button className="bg-brand-secondary text-brand-primary hover:bg-[#f5c93f] font-semibold">
                     Get started
                   </Button>
                 </Link>
@@ -130,7 +125,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
                   <Link href="/dashboard" className="flex-1">
                     <Button variant="outline" className="w-full">Dashboard</Button>
                   </Link>
-                  <Button onClick={handleSignOut} className="flex-1 bg-brand-accent text-[#0b3340]">
+                  <Button onClick={handleSignOut} className="flex-1 bg-brand-secondary text-brand-primary">
                     Sign out
                   </Button>
                 </>
@@ -140,7 +135,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
                     <Button variant="outline" className="w-full">Log in</Button>
                   </Link>
                   <Link href="/register" className="flex-1">
-                    <Button className="w-full bg-brand-accent text-[#0b3340]">Get started</Button>
+                    <Button className="w-full bg-brand-secondary text-brand-primary">Get started</Button>
                   </Link>
                 </>
               )}

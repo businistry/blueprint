@@ -46,7 +46,7 @@
 
 :root {
   --radius: 0.625rem;
-  /* Brand: primary #1a2332, secondary #2c3e50, accent #00bcd4, background #f8fafc */
+  /* Brand: primary #1a2332 navy, secondary #f1b92e gold (CTAs), accent #d0b53c muted gold (icons), background #f8fafc */
   --background: #f8fafc;
   --foreground: #1a2332;
   --card: #ffffff;
@@ -55,16 +55,16 @@
   --popover-foreground: #1a2332;
   --primary: #1a2332;
   --primary-foreground: #f8fafc;
-  --secondary: #2c3e50;
-  --secondary-foreground: #f8fafc;
+  --secondary: #f1b92e;
+  --secondary-foreground: #1a2332;
   --muted: #eef2f7;
   --muted-foreground: #475569;
-  --accent: #00bcd4;
-  --accent-foreground: #0b3340;
+  --accent: #d0b53c;
+  --accent-foreground: #1a2332;
   --destructive: #ef4444;
   --border: #e2e8f0;
   --input: #e2e8f0;
-  --ring: #00bcd4;
+  --ring: #d0b53c;
   --chart-1: oklch(0.64 0.15 259.5);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.55 0.12 100);
@@ -127,19 +127,29 @@ button {
   cursor: pointer;
 }
 
-/* Businistry brand utility colors */
+/* Businistry brand utility colors — navy + gold */
 .bg-brand-primary { background-color: #1a2332; }
-.bg-brand-secondary { background-color: #2c3e50; }
-.bg-brand-accent { background-color: #00bcd4; }
+.bg-brand-secondary { background-color: #f1b92e; }
+.bg-brand-accent { background-color: #f1b92e; }
+.bg-brand-accent-muted { background-color: #d0b53c; }
 .text-brand-primary { color: #1a2332; }
-.text-brand-secondary { color: #2c3e50; }
-.text-brand-accent { color: #00bcd4; }
-.border-brand-accent { border-color: #00bcd4; }
+.text-brand-secondary { color: #1a2332; }
+.text-brand-accent { color: #d0b53c; }
+.text-brand-gold { color: #f1b92e; }
+.border-brand-accent { border-color: #d0b53c; }
+.border-brand-gold { border-color: #f1b92e; }
 .bg-brand-gradient {
-  background: linear-gradient(135deg, #1a2332 0%, #2c3e50 55%, #0e4e5b 100%);
+  background: linear-gradient(135deg, #0f1923 0%, #1a2332 55%, #2a3144 100%);
 }
 .text-gradient-brand {
-  background: linear-gradient(135deg, #ffffff 0%, #00bcd4 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f1b92e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f1b92e 0%, #d0b53c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

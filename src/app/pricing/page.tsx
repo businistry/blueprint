@@ -316,7 +316,7 @@ function PricingCard({
         disabled={purchasing}
         className={`mt-6 ${
           product.highlight
-            ? "bg-brand-accent text-[#0b3340] hover:bg-cyan-300"
+            ? "bg-brand-secondary text-brand-primary hover:bg-[#f5c93f]"
             : "bg-brand-primary hover:bg-brand-secondary"
         } font-semibold`}
       >
