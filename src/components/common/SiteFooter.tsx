@@ -14,8 +14,11 @@ export function SiteFooter() {
                 className="h-11 w-auto object-contain brightness-0 invert"
               />
               <div className="border-l border-white/15 pl-3">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-white/60 leading-snug">
-                  Nonprofit<br />Technology
+                <div className="font-display text-sm font-semibold text-white">
+                  Businistry Blueprint
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">
+                  Church Revenue Plans
                 </div>
               </div>
             </div>

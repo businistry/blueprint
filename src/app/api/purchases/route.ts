@@ -7,7 +7,7 @@ const PRODUCT_CATALOG: Record<
   string,
   { name: string; amount: number; type: "revenue_plan" | "launch_kit" | "subscription" | "consulting" }
 > = {
-  revenue_plan: { name: "Church Revenue Plan", amount: 97, type: "revenue_plan" },
+  revenue_plan: { name: "Businistry Blueprint", amount: 97, type: "revenue_plan" },
   launch_kit: { name: "Full Launch Kit", amount: 297, type: "launch_kit" },
   subscription_basic: { name: "Coaching — Basic ($49/mo)", amount: 49, type: "subscription" },
   subscription_pro: { name: "Coaching — Pro ($99/mo)", amount: 99, type: "subscription" },

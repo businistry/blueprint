@@ -76,7 +76,7 @@ function renderHtml(plan: any, church: any, ideas: any[]): string {
     <span class="big">$${total.toLocaleString()}</span>
   </div>
 
-  <div class="footer">Businistry Group · Church Revenue Plan Generator · businistry.group</div>
+  <div class="footer">Businistry Blueprint · A Businistry Group product · businistry.group</div>
 </body></html>`;
 }
 

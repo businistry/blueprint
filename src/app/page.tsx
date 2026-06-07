@@ -65,7 +65,7 @@ const steps = [
 
 const pricing = [
   {
-    name: "Revenue Plan",
+    name: "Businistry Blueprint",
     price: "$97",
     cadence: "one-time",
     summary: "The full report tailored to your church.",
@@ -88,7 +88,7 @@ const pricing = [
     cta: "Get the kit",
     href: "/register",
     features: [
-      "Everything in Revenue Plan",
+      "Everything in Businistry Blueprint",
       "Pricing & policy templates",
       "Volunteer role descriptions",
       "Board pitch deck draft",
@@ -168,12 +168,11 @@ export default function HomePage() {
                 Nonprofit revenue engine
               </div>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight">
-                Turn what your church
-                <span className="block text-gradient-brand">already owns</span>
-                into community revenue.
+                Unlock your church's
+                <span className="block text-gradient-brand">hidden potential</span>
               </h1>
               <p className="mt-6 text-lg text-white/80 max-w-xl leading-relaxed">
-                The Church Revenue Plan Generator analyzes your existing
+                Businistry Blueprint analyzes your existing
                 assets — buildings, volunteers, neighborhood — and produces a
                 tailored business plan that funds your mission without
                 competing with it.
@@ -223,7 +222,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-3 pb-4 border-b border-slate-200">
                     <img src={files.app_icon.url} alt="" className="w-10 h-10 rounded-lg object-cover" />
                     <div>
-                      <div className="text-xs uppercase tracking-widest text-slate-500">Revenue Plan</div>
+                      <div className="text-xs uppercase tracking-widest text-slate-500">Businistry Blueprint</div>
                       <div className="font-display font-semibold">Grace Community Church</div>
                     </div>
                   </div>

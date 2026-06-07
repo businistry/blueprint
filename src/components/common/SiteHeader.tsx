@@ -44,8 +44,13 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
               alt="Businistry Group"
               className="h-9 md:h-10 w-auto object-contain"
             />
-            <div className={`hidden sm:block text-[10px] uppercase tracking-[0.22em] leading-snug border-l ${borderColor} pl-3 ${subTextColor}`}>
-              Church Revenue<br />Plans
+            <div className={`hidden sm:block leading-snug border-l ${borderColor} pl-3`}>
+              <div className={`font-display text-sm font-semibold ${textColor}`}>
+                Businistry Blueprint
+              </div>
+              <div className={`text-[10px] uppercase tracking-[0.18em] ${subTextColor}`}>
+                Church Revenue Plans
+              </div>
             </div>
           </Link>
 

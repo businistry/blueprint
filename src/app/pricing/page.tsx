@@ -28,7 +28,7 @@ interface Product {
 const products: Product[] = [
   {
     key: "revenue_plan",
-    name: "Church Revenue Plan",
+    name: "Businistry Blueprint",
     price: "$97",
     cadence: "one-time",
     description: "The AI-generated mission-aligned business plan, delivered as a polished PDF.",
@@ -49,9 +49,9 @@ const products: Product[] = [
     name: "Full Launch Kit",
     price: "$297",
     cadence: "one-time",
-    description: "Everything in the Revenue Plan, plus templates, scripts, and a 30-day execution roadmap.",
+    description: "Everything in Businistry Blueprint, plus templates, scripts, and a 30-day execution roadmap.",
     features: [
-      "Everything in the Revenue Plan",
+      "Everything in Businistry Blueprint",
       "Donor letter & sponsor templates",
       "Volunteer onboarding scripts",
       "30/60/90-day roadmap",

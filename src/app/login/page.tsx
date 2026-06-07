@@ -49,8 +49,8 @@ function LoginForm() {
         <Link href="/" className="flex items-center gap-3">
           <img src={files.app_icon.url} alt="" className="w-10 h-10 rounded-lg object-cover" />
           <div>
-            <div className="font-display text-xl font-semibold">Businistry Group</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">Church Revenue Plans</div>
+            <div className="font-display text-xl font-semibold">Businistry Blueprint</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">by Businistry Group · Church Revenue Plans</div>
           </div>
         </Link>
         <div>
@@ -72,7 +72,7 @@ function LoginForm() {
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden flex items-center gap-2 mb-8">
             <img src={files.app_icon.url} alt="" className="w-9 h-9 rounded-lg" />
-            <span className="font-display font-semibold text-brand-primary">Businistry Group</span>
+            <span className="font-display font-semibold text-brand-primary">Businistry Blueprint</span>
           </Link>
 
           <h2 className="font-display text-3xl font-semibold text-brand-primary">Sign in</h2>
