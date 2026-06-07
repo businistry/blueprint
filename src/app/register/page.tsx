@@ -68,7 +68,7 @@ export default function RegisterPage() {
           <img src={files.app_icon.url} alt="" className="w-10 h-10 rounded-lg object-cover" />
           <div>
             <div className="font-display text-xl font-semibold">Businistry Blueprint</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">by Businistry Group · Church Revenue Plans</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">by Businistry Group</div>
           </div>
         </Link>
         <div>

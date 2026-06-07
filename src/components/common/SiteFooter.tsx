@@ -18,7 +18,7 @@ export function SiteFooter() {
                   Businistry Blueprint
                 </div>
                 <div className="text-[10px] uppercase tracking-[0.18em] text-white/60">
-                  Church Revenue Plans
+                  by Businistry Group
                 </div>
               </div>
             </div>

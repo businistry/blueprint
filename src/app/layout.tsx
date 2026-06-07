@@ -13,7 +13,7 @@ const manrope = Manrope({ variable: "--font-sans", subsets: ["latin"] });
 const fraunces = Fraunces({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Businistry Blueprint — Church Revenue Plan Generator by Businistry Group",
+  title: "Businistry Blueprint by Businistry Group",
   description:
     "Transform church assets into sustainable community revenue streams. Tailored business plans for nonprofits.",
   icons: {

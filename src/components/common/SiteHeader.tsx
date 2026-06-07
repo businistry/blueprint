@@ -49,7 +49,7 @@ export function SiteHeader({ variant = "light" }: SiteHeaderProps) {
                 Businistry Blueprint
               </div>
               <div className={`text-[10px] uppercase tracking-[0.18em] ${subTextColor}`}>
-                Church Revenue Plans
+                by Businistry Group
               </div>
             </div>
           </Link>
